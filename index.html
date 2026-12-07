@@ -51,6 +51,17 @@ p{margin:0 0 1em}
 .poster:hover .play,.poster:focus-visible .play{transform:scale(1.06)}
 .poster:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .plabel{font-size:20px;font-weight:700}.plabel small{font-size:14px;font-weight:400;color:#d8cfbb}
+.gplayer{margin:18px auto 10px;max-width:560px;background:var(--forestdk);border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(16,35,26,.25)}
+.gcover{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;overflow:hidden}
+.gcover img{display:block;width:100%;height:auto}
+.gcover .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.92}
+.gcover:hover .play,.gcover:focus-visible .play{transform:translate(-50%,-50%) scale(1.06)}
+.gcover:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gcover .i-pause{display:none;margin-left:0}
+.gcover.on .i-play{display:none}.gcover.on .i-pause{display:block}
+.gcover.on .play{opacity:0}.gcover.on:hover .play,.gcover.on:focus-visible .play{opacity:.92}
+.gplayer audio{display:block;width:100%;margin-top:12px}
+.gplayer figcaption{color:#d8cfbb;font-size:15px;text-align:center;margin-top:8px}
 .alt{font-size:15px}.alt a{color:var(--golddk)}
 .safe{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:0;border-radius:12px;padding:14px 18px;font-size:16px;margin:14px 0 18px}
 .safe svg{flex:none;width:22px;height:22px;margin-top:3px;fill:none;stroke:var(--golddk);stroke-width:1.8}
@@ -114,8 +125,20 @@ footer a{color:#d8cfbb;margin:0 8px;display:inline-block;padding:4px 0}
 <h2>Installing Your Calm Anchor</h2>
 <p>Find a comfortable seat. Just press play and follow along.</p>
 <div class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><p>Please listen somewhere comfortable and safe where you can let your attention turn inward. Never listen while driving or operating machinery.</p></div>
-<div class="vid"><iframe src="https://www.youtube.com/embed/hJqdz_AZtPM" title="Installing Your Calm Anchor" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-<p class="alt"><a href="https://www.youtube.com/watch?v=hJqdz_AZtPM">Prefer YouTube? Watch it there.</a></p>
+<figure class="gplayer">
+<button type="button" class="gcover" id="gcover" aria-label="Play Installing Your Calm Anchor">
+<img src="gift-of-calm.png" alt="Give Yourself the Gift of Calm artwork" width="1254" height="1254">
+<span class="play" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></span>
+</button>
+<audio id="gaudio" controls preload="metadata" src="calm-anchor-reset-louder.mp3">Your browser can't play this audio. <a href="calm-anchor-reset-louder.mp3">Open the recording</a>.</audio>
+<figcaption>Installing Your Calm Anchor &middot; 9 minutes</figcaption>
+</figure>
+<script>
+(function(){var a=document.getElementById('gaudio'),b=document.getElementById('gcover');
+b.addEventListener('click',function(){a.paused?a.play():a.pause()});
+a.addEventListener('play',function(){b.classList.add('on');b.setAttribute('aria-label','Pause Installing Your Calm Anchor')});
+a.addEventListener('pause',function(){b.classList.remove('on');b.setAttribute('aria-label','Play Installing Your Calm Anchor')});})();
+</script>
 <p>You can repeat this anytime you want to reinforce your anchor.<br>Each return helps strengthen it.</p>
 </div>
 </section>
